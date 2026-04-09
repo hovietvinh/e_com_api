@@ -8,6 +8,8 @@ import { UsersModule } from './modules/users/users.module';
 import { CategoryModule } from './modules/category/category.module';
 import { ProductsModule } from './modules/products/products.module';
 import { OrdersModule } from './modules/orders/orders.module';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { PaymentsModule } from './modules/payments/payments.module';
 
 @Module({
   imports: [
@@ -15,7 +17,13 @@ import { OrdersModule } from './modules/orders/orders.module';
       isGlobal:true,
       envFilePath:".env"
     }),
-    PrismaModule, AuthModule, UsersModule, CategoryModule, ProductsModule, OrdersModule],
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 10,
+      }
+    ]),
+    PrismaModule, AuthModule, UsersModule, CategoryModule, ProductsModule, OrdersModule, PaymentsModule],
   controllers: [AppController],
   providers: [AppService],
 })

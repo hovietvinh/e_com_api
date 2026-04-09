@@ -23,13 +23,13 @@ export class QueryCategoryDto{
     @Type(() => Number)
     @IsOptional()
     @Min(1)
-    page=1
+    page?: number = 1
 
 
     @ApiProperty({example:"10", required:false, default:10})
     @Type(() => Number)
     @IsOptional()
     @Min(1)
-    limit=10
+    limit?: number = 10
 
 }

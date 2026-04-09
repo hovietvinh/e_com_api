@@ -162,8 +162,8 @@ model Order{
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // @@index([])
-  // @@index([])
-  // @@index([])
+  @@index([status])
+  @@index([orderNumber])
+  @@index([userId])
   @@map("orders") // name of the table
 }
