@@ -55,7 +55,7 @@ export class OrdersService {
             const newOrder = await tx.order.create({
                 data:{
                     userId:id,
-                    totalAmout:total,
+                    totalAmount:total,
                     cartId: latestCart?.id,
                     shippingAddress,
                     status: OrderStatus.PENDING,
@@ -349,7 +349,7 @@ export class OrdersService {
             userId:order.userId,
             status:order.status,
             shippingAddress:order?.shippingAddress??'',
-            total:Number(order.totalAmout),
+            total:Number(order.totalAmount),
             createdAt:order.createdAt,
             updatedAt:order.updatedAt,
             orderItems:order.orderItems.map(item=>{
